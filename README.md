@@ -1,4 +1,8 @@
 <p align="center">
+  <a href="https://open.spotify.com/track/6d0yUti1kJXY1A5UtyQKqj"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/song.svg" /><img src="assets/song-light.svg" width="100%" alt="Listen on Spotify: Rachmaninoff, Piano Concerto No. 2, Nikolai Lugansky and Sakari Oramo" /></picture></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/michaelBedDev?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card.svg" /><img src="assets/card-light.svg" width="100%" alt="My latest project and my weekly contributions over the last year" /></picture></a>
 </p>
 

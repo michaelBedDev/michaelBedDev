@@ -1,15 +1,22 @@
 // Draws the profile card and badges from public GitHub data.
 // Run locally with `node scripts/update-profile.mjs`; the daily workflow does the same.
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const username = 'michaelBedDev';
 const assets = new URL('../assets/', import.meta.url);
 
+// A fixed pick, not live playback. To change it, edit this, assets/cover.jpg and the README link.
+const song = {
+  title: 'Piano Concerto No. 2',
+  detail: 'Rachmaninoff, first movement',
+  artist: 'Nikolai Lugansky, Sakari Oramo',
+};
+
 // Sakura City Pop 90s palette, plus a light version with enough contrast.
 const themes = {
-  dark: { surface: '#1b1d2e', text: '#e9ddcb', muted: '#9a9dbd', accent: '#f49ac1', suffix: '' },
-  light: { surface: '#f6f8fa', text: '#1b1d2e', muted: '#5c6080', accent: '#b03a72', suffix: '-light' },
+  dark: { surface: '#1b1d2e', text: '#e9ddcb', muted: '#9a9dbd', accent: '#f49ac1', white: '#e9ddcb', black: '#10111c', suffix: '' },
+  light: { surface: '#f6f8fa', text: '#1b1d2e', muted: '#5c6080', accent: '#b03a72', white: '#dfe3ea', black: '#1b1d2e', suffix: '-light' },
 };
 const font = '-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif';
 
@@ -114,8 +121,47 @@ function renderCard(repo, weeks, colors) {
 `;
 }
 
+// Two octaves of piano keys, with a C minor chord fading in and out.
+function renderKeys(x, y, colors) {
+  const chord = new Set(['w0', 'b1', 'w4', 'w7', 'b8', 'w11']);
+  const key = (id, left, width, height, fill) => {
+    const rect = (color, extra = '') => `<rect x="${left}" y="${y}" width="${width}" height="${height}" rx="1.5" fill="${color}"${extra}/>`;
+    return rect(fill) + (chord.has(id) ? rect(colors.accent, ' class="note"') : '');
+  };
+  const white = Array.from({ length: 14 }, (_, i) => key(`w${i}`, x + i * 13, 12, 72, colors.white));
+  const black = Array.from({ length: 14 }, (_, i) => i)
+    .filter(i => ![2, 6].includes(i % 7))
+    .map(i => key(`b${i}`, x + i * 13 + 8.5, 8, 44, colors.black));
+  return [...white, ...black].join('\n    ');
+}
+
+function renderSong(cover, colors) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" role="img" aria-label="Listen on Spotify: ${escape(`${song.title}, ${song.detail}, ${song.artist}`)}">
+  <style>
+    .note { opacity: .9; animation: play 4s ease-in-out infinite; }
+    @keyframes play { 50% { opacity: .15; } }
+    @media (prefers-reduced-motion: reduce) { .note { animation: none; } }
+  </style>
+  <clipPath id="cover"><rect x="16" y="16" width="88" height="88" rx="6"/></clipPath>
+  <rect width="640" height="120" rx="8" fill="${colors.surface}"/>
+  <image x="16" y="16" width="88" height="88" clip-path="url(#cover)" href="data:image/jpeg;base64,${cover}"/>
+  <g font-family="${font}">
+    <text x="124" y="31" font-size="12" fill="${colors.accent}">Listen on Spotify</text>
+    <text x="124" y="57" font-size="20" font-weight="600" fill="${colors.text}">${escape(song.title)}</text>
+    <text x="124" y="80" font-size="14" fill="${colors.muted}">${escape(song.detail)}</text>
+    <text x="124" y="99" font-size="14" fill="${colors.muted}">${escape(song.artist)}</text>
+  </g>
+  <g>
+    ${renderKeys(437, 24, colors)}
+  </g>
+</svg>
+`;
+}
+
 // Fetch everything before writing, so a failure leaves the published images alone.
-const [repositories, days] = await Promise.all([getRepositories(), getDays()]);
+const [repositories, days, cover] = await Promise.all([
+  getRepositories(), getDays(), readFile(new URL('cover.jpg', assets), 'base64'),
+]);
 const stars = repositories.reduce((sum, repo) => sum + repo.stargazers_count, 0);
 const contributions = days.reduce((sum, day) => sum + day.count, 0);
 const weeks = getWeeks(days);
@@ -124,6 +170,7 @@ const bestWeek = Math.max(...weeks);
 await mkdir(assets, { recursive: true });
 for (const colors of Object.values(themes)) {
   const files = {
+    song: renderSong(cover, colors),
     card: renderCard(repositories[0], weeks, colors),
     contributions: renderBadge('Contributions, last year', format(contributions), colors),
     'best-week': renderBadge('Best week', format(bestWeek), colors),
