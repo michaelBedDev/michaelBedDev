@@ -1,0 +1,31 @@
+name: Update profile images
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-profile
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Redraw the card and badges
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/update-profile.mjs
+      - name: Commit if anything changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update profile images'
+            git push
+          fi

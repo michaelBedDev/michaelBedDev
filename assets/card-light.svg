@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 144" role="img" aria-label="Latest project: tiktok-to-obsidian. Bars show weekly contributions over the last year.">
+  <style>
+    .bar { fill: #b03a72; transform-box: fill-box; transform-origin: bottom; animation: beat 1.8s ease-in-out infinite; }
+    @keyframes beat { 50% { transform: scaleY(.78); } }
+    @media (prefers-reduced-motion: reduce) { .bar { animation: none; } }
+  </style>
+  <rect width="640" height="144" rx="8" fill="#f6f8fa"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+    <text x="24" y="32" font-size="12" fill="#5c6080">Latest push</text>
+    <text x="24" y="59" font-size="20" font-weight="600" fill="#1b1d2e">tiktok-to-obsidian</text>
+    <text x="24" y="84" font-size="14" fill="#5c6080">You saved 1k TikToks for later. This watches</text>
+    <text x="24" y="103" font-size="14" fill="#5c6080">them for you and saves the useful insights…</text>
+    <text x="24" y="129" font-size="12" fill="#b03a72">Python</text>
+    <text x="618" y="129" text-anchor="end" font-size="12" fill="#5c6080">Contributions per week, last 12 months</text>
+  </g>
+  <g>
+    <rect class="bar" style="animation-delay:0s" x="360" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.37s" x="365" y="101" width="3" height="11" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.74s" x="370" y="107" width="3" height="5" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.11s" x="375" y="104" width="3" height="8" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.48s" x="380" y="83" width="3" height="29" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.05s" x="385" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.42s" x="390" y="107" width="3" height="5" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.79s" x="395" y="106" width="3" height="6" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.16s" x="400" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.53s" x="405" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.1s" x="410" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.47s" x="415" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.84s" x="420" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.21s" x="425" y="103" width="3" height="9" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.58s" x="430" y="94" width="3" height="18" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.15s" x="435" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.52s" x="440" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.89s" x="445" y="102" width="3" height="10" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.26s" x="450" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.63s" x="455" y="102" width="3" height="10" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.2s" x="460" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.57s" x="465" y="103" width="3" height="9" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.94s" x="470" y="99" width="3" height="13" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.31s" x="475" y="81" width="3" height="31" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.68s" x="480" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.25s" x="485" y="66" width="3" height="46" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.62s" x="490" y="53" width="3" height="59" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.99s" x="495" y="105" width="3" height="7" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.36s" x="500" y="77" width="3" height="35" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.73s" x="505" y="93" width="3" height="19" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.3s" x="510" y="65" width="3" height="47" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.67s" x="515" y="28" width="3" height="84" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.04s" x="520" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.41s" x="525" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.78s" x="530" y="101" width="3" height="11" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.35s" x="535" y="71" width="3" height="41" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.72s" x="540" y="50" width="3" height="62" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.09s" x="545" y="34" width="3" height="78" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.46s" x="550" y="81" width="3" height="31" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.03s" x="555" y="75" width="3" height="37" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.4s" x="560" y="68" width="3" height="44" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.77s" x="565" y="68" width="3" height="44" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.14s" x="570" y="75" width="3" height="37" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.51s" x="575" y="86" width="3" height="26" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.08s" x="580" y="90" width="3" height="22" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.45s" x="585" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.82s" x="590" y="109" width="3" height="3" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.19s" x="595" y="38" width="3" height="74" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-1.56s" x="600" y="74" width="3" height="38" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.13s" x="605" y="73" width="3" height="39" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.5s" x="610" y="74" width="3" height="38" rx="1.5"/>
+    <rect class="bar" style="animation-delay:-0.87s" x="615" y="101" width="3" height="11" rx="1.5"/>
+  </g>
+</svg>
