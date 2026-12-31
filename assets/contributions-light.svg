@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="248" height="34" role="img" aria-label="Contributions, last year: 2,462">
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="34" role="img" aria-label="Contributions, last year: 2,463">
   <rect width="248" height="34" rx="5" fill="#f6f8fa"/>
   <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
     <text x="12" y="22" fill="#1b1d2e" font-size="13" font-weight="500">Contributions, last year</text>
-    <text x="236" y="22" text-anchor="end" fill="#b03a72" font-size="14" font-weight="600">2,462</text>
+    <text x="236" y="22" text-anchor="end" fill="#b03a72" font-size="14" font-weight="600">2,463</text>
   </g>
 </svg>
